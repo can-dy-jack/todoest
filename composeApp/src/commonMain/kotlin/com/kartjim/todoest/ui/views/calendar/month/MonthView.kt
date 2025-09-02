@@ -71,7 +71,7 @@ fun MonthView(
         startMonth = startMonth,
         endMonth = endMonth,
         firstVisibleMonth = month,
-        firstDayOfWeek = daysOfWeek[1],
+        firstDayOfWeek = daysOfWeek.first(),
     )
 
     LaunchedEffect(state.firstVisibleMonth.yearMonth) {
@@ -127,15 +127,31 @@ fun DaysOfWeekTitle(daysOfWeek: List<DayOfWeek>) {
             Text(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
-                text = when(dayOfWeek.isoDayNumber) {
-                    7 -> "周一"
-                    1 -> "周二"
-                    2 -> "周三"
-                    3 -> "周四"
-                    4 -> "周五"
-                    5 -> "周六"
-                    6 -> "周日"
-                    else -> "xx"
+                text = when(dayOfWeek.name) {
+                    "MONDAY" -> {
+                        "周一"
+                    }
+                    "TUESDAY" -> {
+                        "周二"
+                    }
+                    "WEDNESDAY" -> {
+                        "周三"
+                    }
+                    "THURSDAY" -> {
+                        "周四"
+                    }
+                    "FRIDAY" -> {
+                        "周五"
+                    }
+                    "SATURDAY" -> {
+                        "周六"
+                    }
+                    "SUNDAY" -> {
+                        "周日"
+                    }
+                    else -> {
+                        ""
+                    }
                 },
             )
         }
