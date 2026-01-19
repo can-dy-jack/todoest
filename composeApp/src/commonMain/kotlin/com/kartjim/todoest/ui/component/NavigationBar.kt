@@ -32,7 +32,7 @@ fun NavigationBar(
             .height(1.dp).fillMaxWidth()
             .background(
                 if (isDark) Color(50, 50, 50)
-                else Color(220, 230, 240)
+                else Color(240, 245, 250)
             )
     ) {}
     Row(
