@@ -117,11 +117,7 @@ fun SettingItemGroup(
     val isDark = isSystemInDarkTheme();
 
     Surface(
-        modifier = modifier
-            .background(
-                if (isDark) Color.DarkGray else Color.White
-            )
-            .padding(10.dp),
+        modifier = modifier.padding(10.dp),
         shape = RoundedCornerShape(8.dp),
         border = BorderStroke(
             1.dp, color =
@@ -130,7 +126,14 @@ fun SettingItemGroup(
         ),
         shadowElevation = 1.dp,
     ) {
-        Column(modifier = Modifier.padding(5.dp)) {
+        Column(
+            modifier = Modifier
+                .background(
+                    if (isDark) Color.Black
+                    else Color.White
+                )
+                .padding(5.dp)
+        ) {
             content()
         }
     }
