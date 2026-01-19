@@ -1,10 +1,12 @@
 package com.kartjim.todoest.ui.views.home
 
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,7 +32,9 @@ fun AddModel(
         onClick = {
             showBottomSheet = true
         },
-        modifier = modifier
+        modifier = modifier,
+        shape = MaterialTheme.shapes.small.copy(CornerSize(percent = 50)),
+        containerColor = MaterialTheme.colorScheme.primary
     ) {
         Icon(Icons.Filled.Add, "新增")
     }
