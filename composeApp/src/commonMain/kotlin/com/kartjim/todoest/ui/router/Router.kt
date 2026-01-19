@@ -72,9 +72,9 @@ fun AppNavHost(
                 enterTransition = {
                     slideInHorizontally(tween(300), initialOffsetX = { it }) + fadeIn(tween(300))
                 },
-                exitTransition = {
-                    slideOutHorizontally(tween(300), targetOffsetX = { -it }) + fadeOut(tween(300))
-                }
+//                exitTransition = {
+//                    slideOutHorizontally(tween(300), targetOffsetX = { -it }) + fadeOut(tween(300))
+//                }
             ) {
                 SettingsRoutes(item)
             }

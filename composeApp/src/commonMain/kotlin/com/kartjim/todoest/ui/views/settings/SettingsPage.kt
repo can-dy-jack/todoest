@@ -10,16 +10,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.More
+import androidx.compose.material.icons.automirrored.filled.ReadMore
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Colorize
 import androidx.compose.material.icons.filled.ControlPoint
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.More
+import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.ReadMore
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
@@ -51,8 +57,18 @@ enum class SettingsItem1(
     override val route: String?,
     override val color: Color?,
 ) : SettingsItemInterface {
-    Theme("主题", Icons.Default.ColorLens, "", Color(11, 238, 231, 255)),
-    Language("多语言", Icons.Default.Translate, "" , Color(7, 7, 255, 255))
+    Theme(
+        "主题",
+        Icons.Default.ColorLens,
+        "",
+        Color(76, 175, 80)
+    ),
+    Language(
+        "多语言",
+        Icons.Default.Translate,
+        "" ,
+        Color(68, 138, 255)
+    )
 }
 
 enum class SettingsItem2(
@@ -61,8 +77,18 @@ enum class SettingsItem2(
     override val route: String? = "",
     override val color: Color?,
 ) : SettingsItemInterface {
-    Help("帮助与反馈", Icons.Default.Info, SettingsRouters.Help.route, null),
-    More("更多", Icons.Default.MoreVert, null, null)
+    Help(
+        "帮助与反馈",
+        Icons.Filled.Info,
+        SettingsRouters.Help.route,
+        Color.LightGray
+    ),
+    More(
+        "更多",
+        Icons.AutoMirrored.Filled.ReadMore,
+        "",
+        Color.LightGray
+    )
 }
 
 val allSettingsItems: List<List<SettingsItemInterface>> = listOf(
@@ -119,12 +145,6 @@ fun SettingItemGroup(
     Surface(
         modifier = modifier.padding(10.dp),
         shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(
-            1.dp, color =
-                if (isDark) Color(150, 150, 150)
-                else Color(240, 240, 240)
-        ),
-        shadowElevation = 1.dp,
     ) {
         Column(
             modifier = Modifier
@@ -159,18 +179,16 @@ fun SettingItem(
         Icon(
             icon,
             contentDescription = text,
-            tint = color ?: MaterialTheme.colorScheme.primary
+            tint = color ?: MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(22.dp)
         )
-
-        Spacer(modifier = Modifier.width(5.dp))
-
+        Spacer(modifier = Modifier.width(8.dp))
         Text(text)
-
         Spacer(modifier = Modifier.weight(1f))
-
         Icon(
             Icons.Default.ChevronRight,
             contentDescription = text,
+            tint = Color.Gray
         )
     }
 }
