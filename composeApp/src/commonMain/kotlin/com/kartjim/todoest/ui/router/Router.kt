@@ -1,6 +1,10 @@
 package com.kartjim.todoest.ui.router
 
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dataset
@@ -23,6 +27,8 @@ import com.kartjim.todoest.ui.views.matrix.MatrixPage
 import com.kartjim.todoest.ui.views.settings.SettingsPage
 import com.kartjim.todoest.ui.views.calendar.Calendar
 import com.kartjim.todoest.ui.views.home.Home
+import com.kartjim.todoest.ui.views.settings.items.SettingsRouters
+import com.kartjim.todoest.ui.views.settings.items.SettingsRoutes
 
 /**
  * 路由列表
@@ -57,6 +63,20 @@ fun AppNavHost(
                     Routers.FourD -> MatrixPage()
                     Routers.Setting -> SettingsPage()
                 }
+            }
+        }
+
+        SettingsRouters.entries.forEach { item ->
+            composable(
+                item.route,
+                enterTransition = {
+                    slideInHorizontally(tween(300), initialOffsetX = { it }) + fadeIn(tween(300))
+                },
+                exitTransition = {
+                    slideOutHorizontally(tween(300), targetOffsetX = { -it }) + fadeOut(tween(300))
+                }
+            ) {
+                SettingsRoutes(item)
             }
         }
     }
