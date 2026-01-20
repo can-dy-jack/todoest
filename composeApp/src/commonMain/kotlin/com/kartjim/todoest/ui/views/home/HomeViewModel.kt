@@ -4,7 +4,9 @@ import androidx.compose.runtime.MutableState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kartjim.todoest.data.Priority
+import com.kartjim.todoest.data.api.GroupApi
 import com.kartjim.todoest.data.api.TodoAPI
+import com.kartjim.todoest.data.entity.Group
 import com.kartjim.todoest.data.entity.Todo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -94,6 +96,29 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             _showCompleted.value = show
             loadTodos()
+        }
+    }
+
+
+    //    Group
+    fun addGroup(
+        name: String,
+        description: String,
+        icon: String
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            GroupApi.addGroup(name, description, icon);
+            // 刷新分组列表，保证 UI 立即看到新增结果
+            _groups.value = GroupApi.getGroups()
+        }
+    }
+
+    private val _groups = MutableStateFlow<List<Group>>(emptyList())
+
+    val groups = _groups.asStateFlow()
+    fun getGroups() {
+        viewModelScope.launch(Dispatchers.IO) {
+            _groups.value = GroupApi.getGroups()
         }
     }
 }
