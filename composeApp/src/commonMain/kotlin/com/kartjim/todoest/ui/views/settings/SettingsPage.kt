@@ -1,6 +1,5 @@
 package com.kartjim.todoest.ui.views.settings
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -14,20 +13,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.More
 import androidx.compose.material.icons.automirrored.filled.ReadMore
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ColorLens
-import androidx.compose.material.icons.filled.Colorize
-import androidx.compose.material.icons.filled.ControlPoint
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.More
-import androidx.compose.material.icons.filled.MoreTime
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.ReadMore
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import com.kartjim.todoest.ui.component.Layout
 import com.kartjim.todoest.ui.router.LocalNavController
 import com.kartjim.todoest.ui.router.Routers
@@ -49,6 +41,7 @@ interface SettingsItemInterface {
     val icon: ImageVector
     val route: String?
     val color: Color?
+    val dev: Boolean?
 }
 
 enum class SettingsItem1(
@@ -56,18 +49,21 @@ enum class SettingsItem1(
     override val icon: ImageVector,
     override val route: String?,
     override val color: Color?,
+    override val dev: Boolean?
 ) : SettingsItemInterface {
     Theme(
         "主题",
         Icons.Default.ColorLens,
         "",
-        Color(76, 175, 80)
+        Color(76, 175, 80),
+        true,
     ),
     Language(
         "多语言",
         Icons.Default.Translate,
         "" ,
-        Color(68, 138, 255)
+        Color(68, 138, 255),
+        true,
     )
 }
 
@@ -76,18 +72,20 @@ enum class SettingsItem2(
     override val icon: ImageVector,
     override val route: String? = "",
     override val color: Color?,
+    override val dev: Boolean? = false,
 ) : SettingsItemInterface {
     Help(
         "帮助与反馈",
         Icons.Filled.Info,
         SettingsRouters.Help.route,
-        Color.LightGray
+        Color.LightGray,
     ),
     More(
         "更多",
         Icons.AutoMirrored.Filled.ReadMore,
         "",
-        Color.LightGray
+        Color.LightGray,
+        true,
     )
 }
 
@@ -121,7 +119,8 @@ fun SettingsPage() {
                                 if (item.route != "" && item.route != null) navController.navigate(
                                     item.route!!
                                 )
-                            }
+                            },
+                            item.dev ?: false,
                         )
                     }
                 }
@@ -165,6 +164,7 @@ fun SettingItem(
     icon: ImageVector = Icons.Default.Tune,
     color: Color? = null,
     onClick: () -> Unit = { },
+    isDevelop: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -177,13 +177,27 @@ fun SettingItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            icon,
-            contentDescription = text,
-            tint = color ?: MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(22.dp)
-        )
+        icon,
+        contentDescription = text,
+        tint = color ?: MaterialTheme.colorScheme.primary,
+        modifier = Modifier.size(22.dp)
+    )
         Spacer(modifier = Modifier.width(8.dp))
-        Text(text)
+        BadgedBox(
+            badge = {
+                if (isDevelop) {
+                    Badge(
+                        containerColor = color ?: MaterialTheme.colorScheme.primary,
+                        contentColor = Color.White,
+                        modifier = Modifier.padding(0.dp, 5.dp)
+                    ) {
+                        Text("开发中")
+                    }
+                }
+            }
+        ) {
+            Text(text)
+        }
         Spacer(modifier = Modifier.weight(1f))
         Icon(
             Icons.Default.ChevronRight,

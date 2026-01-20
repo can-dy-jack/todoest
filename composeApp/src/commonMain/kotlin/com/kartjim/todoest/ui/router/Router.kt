@@ -27,6 +27,8 @@ import com.kartjim.todoest.ui.views.matrix.MatrixPage
 import com.kartjim.todoest.ui.views.settings.SettingsPage
 import com.kartjim.todoest.ui.views.calendar.Calendar
 import com.kartjim.todoest.ui.views.home.Home
+import com.kartjim.todoest.ui.views.home.aside.AddGroup
+import com.kartjim.todoest.ui.views.home.aside.Manage
 import com.kartjim.todoest.ui.views.settings.items.SettingsRouters
 import com.kartjim.todoest.ui.views.settings.items.SettingsRoutes
 
@@ -78,6 +80,30 @@ fun AppNavHost(
             ) {
                 SettingsRoutes(item)
             }
+        }
+
+        composable(
+            "manage-group",
+            enterTransition = {
+                slideInHorizontally(
+                    tween(300),
+                    initialOffsetX = { it }) + fadeIn(tween(300)
+                    )
+            },
+        ) {
+            Manage()
+        }
+
+        composable(
+            "add-group",
+            enterTransition = {
+                slideInHorizontally(
+                    tween(300),
+                    initialOffsetX = { it }) + fadeIn(tween(300)
+                )
+            },
+        ) {
+            AddGroup()
         }
     }
 }
